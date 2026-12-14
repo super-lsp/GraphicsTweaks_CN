@@ -1,4 +1,4 @@
-<vertical preferred-width="130" pad-top='-0' anchor-min-y="1" child-control-height="false" xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation='https://raw.githubusercontent.com/RedBrumbler/Quest-BSML-Docs/gh-pages/schema.xsd'>
+﻿<vertical preferred-width="130" pad-top='-0' anchor-min-y="1" child-control-height="false" xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation='https://raw.githubusercontent.com/RedBrumbler/Quest-BSML-Docs/gh-pages/schema.xsd'>
 	<!-- <horizontal id='filterbarContainer' child-align='MiddleRight' child-control-width='false'>
 		<horizontal ignore-layout='true' pad-top='1' pad-bottom="0">
 			<text text='Graphics Settings' align='Center' font-size='7' italics='true'/>
@@ -11,50 +11,50 @@
 	<horizontal horizontal-fit='PreferredSize' pad='4' spacing='2' preferred-height='79' child-control-height='false'>
 		<vertical spacing='2'>
 			<vertical spacing="0" child-control-height='false' bg='panel-top' pad='2' pad-bottom='1' pad-top='1' preferred-width='64'>
-				<text text='&lt;color=#9ff8ba>Graphics' align='Center' bold='true' font-size='3.5' color='#69B' size-delta-y='5' />
-				<list-setting id="bloomSetting" text='Bloom' options="bloomQualityOptions" value="bloomQualityValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings"  hover-hint="Makes everything appear brighter. &lt;br>Currently is way too overblown compared to PC, not really recommended to use" />
-				<list-setting id="mirrorsSetting" text='Mirrors' options="mirrorOptions" value="mirrorValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
-				<list-setting id="smokeSetting" text='Smoke' options="smokeQualityOptions" value="smokeQualityValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
-				<list-setting id="antiAliasingSetting" text='Anti-Aliasing' options="antiAliasingOptions" value="antiAliasingValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
-				<list-setting id="wallsSetting" text='Walls' options="wallQualityOptionsLabels" value="wallQualityValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
-				<increment-setting id="shockwaveParticlesCountElement" text='Shockwave particles' value="shockwaveParticlesValue" bind-value="true" apply-on-change="true" increment="1" min="0" max="3" hover-hint="Max Shockwave Particles &lt;br> (distortions on impact)" on-change="UpdateGraphicsSettings" />
-				<bool-setting id="burnMarksSetting" text='Burn marks' value="burnMarksValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="Allows you to see cuts in the platform you stand on" />
-				<bool-setting text='FPS Counter' value="FPSCounterValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="Minimal FPS counter pinned next to the standing platform" />
-				<bool-setting text='Advanced FPS Counter' value="FPSCounterAdvancedValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="FPS counter with more information for debugging frame times. &lt;br> Not recommended to keep it on, as it can cause more crashes and could reduce your overall performance" />
-				<list-setting value="colorSpaceValue" bind-value="true" apply-on-change="true" text='Color Space' choices="colorSpaceOptions" on-change="UpdateGraphicsSettings" />
-				<!-- <bool-setting id="screenDistortionSetting" text='Passthrough' value="screenDistortionValue"  active="false" bind-value="true" apply-on-change="true" hover-hint="This feature requires patching BeatSaber with passthrough support" on-change="UpdateGraphicsSettings" /> -->
+				<text text='&lt;color=#9ff8ba>图形' align='Center' bold='true' font-size='3.5' color='#69B' size-delta-y='5' />
+				<list-setting id="bloomSetting" text='泛光' options="bloomQualityOptions" value="bloomQualityValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings"  hover-hint="让画面整体更亮。&lt;br>目前比 PC 版过曝很多，不建议开启" />
+				<list-setting id="mirrorsSetting" text='镜子' options="mirrorOptions" value="mirrorValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
+				<list-setting id="smokeSetting" text='烟雾' options="smokeQualityOptions" value="smokeQualityValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
+				<list-setting id="antiAliasingSetting" text='抗锯齿' options="antiAliasingOptions" value="antiAliasingValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
+				<list-setting id="wallsSetting" text='墙壁' options="wallQualityOptionsLabels" value="wallQualityValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
+				<increment-setting id="shockwaveParticlesCountElement" text='冲击波粒子' value="shockwaveParticlesValue" bind-value="true" apply-on-change="true" increment="1" min="0" max="3" hover-hint="最大冲击波粒子数&lt;br>（打击时的扭曲效果）" on-change="UpdateGraphicsSettings" />
+				<bool-setting id="burnMarksSetting" text='烧灼痕迹' value="burnMarksValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="让你能看到脚下平台上的切割痕迹" />
+				<bool-setting text='FPS 计数器' value="FPSCounterValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="固定在站立平台旁边的简约 FPS 计数器" />
+				<bool-setting text='高级 FPS 计数器' value="FPSCounterAdvancedValue" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="显示更多帧时间信息，适合调试。&lt;br>不建议常开，可能增加崩溃概率并降低整体性能" />
+				<list-setting value="colorSpaceValue" bind-value="true" apply-on-change="true" text='色彩空间' choices="colorSpaceOptions" on-change="UpdateGraphicsSettings" />
+				<!-- <bool-setting id="screenDistortionSetting" text='透视' value="screenDistortionValue"  active="false" bind-value="true" apply-on-change="true" hover-hint="此功能需要给 Beat Saber 打上透视支持补丁" on-change="UpdateGraphicsSettings" /> -->
 			</vertical>
 		</vertical>
 		
 		<vertical spacing='2'>
 			<vertical child-control-height='false' bg='panel-top' pad='2' pad-bottom='1' pad-top='1' preferred-width='64'>
-				<text id="perfTabSelectorTitle" text='&lt;color=#ffffff>Settings based on &lt;color=#2b99f4>environment' align='Center' bold='true' font-size='3.5'  size-delta-y='5'/>
+				<text id="perfTabSelectorTitle" text='&lt;color=#ffffff>按&lt;color=#2b99f4>环境应用设置' align='Center' bold='true' font-size='3.5'  size-delta-y='5'/>
 				<tab-selector id="perfTabSelector" tab-tag="main" anchor-pos-y='0' size-delta-y='6' size-delta-x='-60' 
 					child-expand-width='true' child-control-width='true'  />
 				<!-- Funny spacer cause unity ui is a mystery to me -->
 					<horizontal preferred-height="1"></horizontal>
-				<tab tags="main" tab-name="menu" size-delta-y="31">
+				<tab tags="main" tab-name="菜单" size-delta-y="31">
 					<vertical child-control-height='false' horizontal-fit="Unconstrained">
-						<increment-setting id="resolutionLevelElementMenu" text='Resolution' min="0.2" max="2" increment="0.1" value="resolutionLevelValueMenu"  bind-value="true" apply-on-change="true"  on-change="UpdateGraphicsSettings" hover-hint="Value in parentheses is an imprecise approximation of your actual resolution" />
-						<list-setting text='Target FPS' choices="systemDisplayFrequenciesAvailableLabels" value="targetFPSValueMenu" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
-						<list-setting value="foveationLevelValueMenu" bind-value="true" apply-on-change="true" text='Foveation' hover-hint="Foveated Rendering decreases visual clarity in peripheral vision to increase performance" choices="foveationLevelOptions" on-change="UpdateGraphicsSettings" />
-						<bool-setting id="menuShockwavesElement" text='Menu Shockwaves' value="menuScreenDistortionValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="If it was off, it needs a game restart to apply" />
+						<increment-setting id="resolutionLevelElementMenu" text='分辨率' min="0.2" max="2" increment="0.1" value="resolutionLevelValueMenu"  bind-value="true" apply-on-change="true"  on-change="UpdateGraphicsSettings" hover-hint="括号内的数值是实际分辨率的粗略估算" />
+						<list-setting text='目标 FPS' choices="systemDisplayFrequenciesAvailableLabels" value="targetFPSValueMenu" bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" />
+						<list-setting value="foveationLevelValueMenu" bind-value="true" apply-on-change="true" text='注视点渲染' hover-hint="注视点渲染会降低余光区域的清晰度，以换取更高性能" choices="foveationLevelOptions" on-change="UpdateGraphicsSettings" />
+						<bool-setting id="menuShockwavesElement" text='菜单冲击波' value="menuScreenDistortionValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="如果之前是关闭的，需要重启游戏才能生效" />
 					</vertical>
 				</tab>	
-				<tab tags="main" tab-name="game" size-delta-y="31">
+				<tab tags="main" tab-name="游戏" size-delta-y="31">
 					<vertical child-control-height='false' horizontal-fit="Unconstrained">
-						<increment-setting id="resolutionLevelElementGame" text='Resolution' min="0.2" max="2" increment="0.1" value="resolutionLevelValueGame"  bind-value="true" apply-on-change="true"  on-change="UpdateGraphicsSettings" hover-hint="Value in parentheses is an imprecise approximation of your actual resolution" />
-						<list-setting value="targetFPSValueGame" bind-value="true" apply-on-change="true" text='Target FPS' choices="systemDisplayFrequenciesAvailableLabels" on-change="UpdateGraphicsSettings" />
-						<list-setting text='Foveation' value="foveationLevelValueGame" bind-value="true" apply-on-change="true" hover-hint="Foveated Rendering decreases visual clarity in peripheral vision to increase performance" choices="foveationLevelOptions" on-change="UpdateGraphicsSettings" />
-						<bool-setting id="gameShockwavesElement" text='Game Shockwaves' value="gameScreenDistortionValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="If it was off, it needs a game restart to apply" />
+						<increment-setting id="resolutionLevelElementGame" text='分辨率' min="0.2" max="2" increment="0.1" value="resolutionLevelValueGame"  bind-value="true" apply-on-change="true"  on-change="UpdateGraphicsSettings" hover-hint="括号内的数值是实际分辨率的粗略估算" />
+						<list-setting value="targetFPSValueGame" bind-value="true" apply-on-change="true" text='目标 FPS' choices="systemDisplayFrequenciesAvailableLabels" on-change="UpdateGraphicsSettings" />
+						<list-setting text='注视点渲染' value="foveationLevelValueGame" bind-value="true" apply-on-change="true" hover-hint="注视点渲染会降低余光区域的清晰度，以换取更高性能" choices="foveationLevelOptions" on-change="UpdateGraphicsSettings" />
+						<bool-setting id="gameShockwavesElement" text='游戏冲击波' value="gameScreenDistortionValue"  bind-value="true" apply-on-change="true" on-change="UpdateGraphicsSettings" hover-hint="如果之前是关闭的，需要重启游戏才能生效" />
 					</vertical>
 				</tab>
 			</vertical>
 
 			<vertical child-control-height='false' bg='panel-top' pad='2' pad-bottom='1' pad-top='1' preferred-width='64'>
-				<text text='&lt;color=#fe7da6ff>Performance&lt;color=#e6eaffff> levels' align='Center' bold='true' font-size='3.5' size-delta-y='5'/>
-				<list-setting text='GPU Perf Level' bind-value="true" apply-on-change="true" value="gpuPerfLevelValue" on-change="UpdateGraphicsSettings" choices="perfLevelOptions" />
-				<list-setting text='CPU Perf Level' bind-value="true" apply-on-change="true" value="cpuPerfLevelValue" on-change="UpdateGraphicsSettings" choices="perfLevelOptions" />
+				<text text='&lt;color=#fe7da6ff>性能&lt;color=#e6eaffff>等级' align='Center' bold='true' font-size='3.5' size-delta-y='5'/>
+				<list-setting text='GPU 性能等级' bind-value="true" apply-on-change="true" value="gpuPerfLevelValue" on-change="UpdateGraphicsSettings" choices="perfLevelOptions" />
+				<list-setting text='CPU 性能等级' bind-value="true" apply-on-change="true" value="cpuPerfLevelValue" on-change="UpdateGraphicsSettings" choices="perfLevelOptions" />
 			</vertical>
 
 			<horizontal
@@ -63,7 +63,7 @@
 				child-align="MiddleCenter"
 				horizontal-fit="PreferredSize"
 			>
-				<text overflow-mode="Overflow"  text="If distortion walls or shockwaves are enabled, &lt;br> anti-aliasing will be forced to off!" align="Center" bold="false" font-size="3.2" font-color="#fdaa60" rich-text="true"/>
+				<text overflow-mode="Overflow"  text="如果启用了扭曲墙壁或冲击波，&lt;br>抗锯齿会被强制关闭！" align="Center" bold="false" font-size="3.2" font-color="#fdaa60" rich-text="true"/>
 			</horizontal>
 		</vertical>
 	</horizontal>

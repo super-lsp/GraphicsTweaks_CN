@@ -1,4 +1,4 @@
-#include "main.hpp"
+﻿#include "main.hpp"
 #include "BeatSaber/Settings/QualitySettings.hpp"
 #include "BeatSaber/Settings/QuestSettings.hpp"
 #include "GlobalNamespace/ConditionalActivation.hpp"
@@ -521,6 +521,6 @@ GT_EXPORT_FUNC void load() {
   INFO("Installed all hooks!");
   BSML::Register::RegisterMainMenu<
       GraphicsTweaks::UI::GraphicsTweaksFlowCoordinator *>(
-      "<color=#D1ACFF>Graphics Tweaks", "Tweak your graphics");
+      "<color=#D1ACFF>画质调整", "调整游戏画质");
   INFO("GraphicsTweaks loaded!");
 }

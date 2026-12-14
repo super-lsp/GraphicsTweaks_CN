@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/Lauriethefish/QuestPatcher.QMod/main/QuestPatcher.QMod/Resources/qmod.schema.json",
   "_QPVersion": "1.1.0",
-  "name": "${mod_name}",
+  "name": "画质调整",
   "id": "${mod_id}",
-  "author": "FrozenAlex, Futuremappermydud",
+  "author": "FrozenAlex, Futuremappermydud；汉化：super-lsp",
   "version": "${version}",
   "coverImage": "image.png",
   "packageId": "com.beatgames.beatsaber",
   "packageVersion": "1.40.8_7379",
-  "description": "Mod to unlock pc graphics settings on quest beat saber",
+  "description": "解锁 Quest 版 Beat Saber 的 PC 画质设置",
   "dependencies": [],
   "modFiles": [
     "${binary}"

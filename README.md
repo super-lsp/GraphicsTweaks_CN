@@ -1,16 +1,40 @@
-# GraphicsTweaks
+# GraphicsTweaks（画质调整）
 
-Use `qpm-rust s build` to build
-Same goes for `qpm-rust s copy` and `qpm-rust s qmod`
+在 Quest 版 Beat Saber 中解锁 PC 版画质设置。
 
-## Hot Reloading
+> 本仓库是 [FrozenAlex/GraphicsTweaks](https://github.com/FrozenAlex/GraphicsTweaks) 的简体中文汉化版，
+> 基于上游 `v0.1.13`，目标 **Beat Saber Quest 1.40.8（`1.40.8_7379`）**。
+> 汉化：super-lsp。插件 id 保持 `graphicstweaks`。
 
-To enable hot reloading, you need to uncomment `add_compile_options(-DHotReload)` in `CMakeLists.txt` and build again.
+## 功能
 
-To automatically copy the templates to quest you need to run `npm install` in the project folder and then `npm run watch` to start the watcher, it will automatically copy the bsml files to the quest when they change and the mod will reload them every 0.5s.
+- 菜单/游戏分辨率、目标刷新率、注视点渲染（Foveation）
+- 泛光（Bloom）、镜子、烟雾、抗锯齿、墙壁、冲击波粒子、烧灼痕迹
+- 菜单/游戏冲击波、FPS 计数器、高级 FPS 计数器
+- 色彩空间、GPU/CPU 性能等级
+- 所有设置即时生效，配置自动保存
+
+## 安装
+
+Release 中的 `GraphicsTweaks.qmod` 通过 **QuestPatcher** 或 **MBF** 安装；
+完整步骤（含没有电脑时使用 Android 手机 + MBF 的方法）见
+[docs/安装说明.md](docs/安装说明.md)。
+
+**注意：这是 Quest 一体机版 QMOD，不是 PC 版插件；游戏版本需为 1.40.8_7379。**
+中文需要 Loqolizer / PolyglotInject 提供字体 fallback，否则可能显示方块。
+
+## 构建
+
+依赖 QPM、Android NDK 29.0.14206865、CMake、Ninja、PowerShell：
+
+```bash
+qpm restore
+pwsh ./scripts/build.ps1
+qpm qmod build
+pwsh ./scripts/createqmod.ps1 GraphicsTweaks
+```
 
 ## Credits
 
-* [zoller27osu](https://github.com/zoller27osu), [Sc2ad](https://github.com/Sc2ad) and [jakibaki](https://github.com/jakibaki) - [beatsaber-hook](https://github.com/sc2ad/beatsaber-hook)
-* [raftario](https://github.com/raftario)
-* [Lauriethefish](https://github.com/Lauriethefish), [danrouse](https://github.com/danrouse) and [Bobby Shmurner](https://github.com/BobbyShmurner) for [this template](https://github.com/Lauriethefish/quest-mod-template)
+上游：FrozenAlex、Futuremappermydud；原项目基于 beatsaber-hook、Quest BSML 等。
+汉化：super-lsp。

@@ -1,4 +1,4 @@
-#include "UI/SettingsView.hpp"
+﻿#include "UI/SettingsView.hpp"
 #include "assets.hpp"
 #include "logging.hpp"
 #include "GlobalNamespace/OVRPlugin.hpp"
@@ -63,12 +63,12 @@ void GraphicsTweaks::UI::SettingsView::DidActivate(bool firstActivation, bool ad
 
     wallQualityOptionsLabels = ListW<StringW>::New();
     if (!isQuest1) {
-        wallQualityOptionsLabels->Add("Transparent");
-        wallQualityOptionsLabels->Add("Textured");
-        wallQualityOptionsLabels->Add("Distorted");
+        wallQualityOptionsLabels->Add("透明");
+        wallQualityOptionsLabels->Add("纹理");
+        wallQualityOptionsLabels->Add("扭曲");
     } else {
-        wallQualityOptionsLabels->Add("Transparent");
-        wallQualityOptionsLabels->Add("Textured");
+        wallQualityOptionsLabels->Add("透明");
+        wallQualityOptionsLabels->Add("纹理");
     }
 
     BSML::parse_and_construct(Assets::SettingsView_bsml, this->get_transform(), this);
@@ -82,7 +82,7 @@ void GraphicsTweaks::UI::SettingsView::DidActivate(bool firstActivation, bool ad
 void GraphicsTweaks::UI::SettingsView::PostParse() {
     DEBUG("SettingsView PostParse");
 
-    auto txt = BSML::Lite::CreateText(this, "<br><color=#D1ACFF>Inspired by Anytweaks (Abandoned) by Kaitlyn", {0, 0}, {50, 10});
+    auto txt = BSML::Lite::CreateText(this, "<br><color=#D1ACFF>灵感来源：Anytweaks（已废弃）by Kaitlyn", {0, 0}, {50, 10});
     auto trans = txt->get_transform();
     trans->set_position({0, 0.01f, 2.5});
     trans->set_rotation(UnityEngine::Quaternion::Euler(90, 0, 0));
@@ -146,28 +146,28 @@ StringW GraphicsTweaks::UI::SettingsView::get_foveationLevelValueMenu() {
     auto value = getGraphicsTweaksConfig().MenuFoveatedRenderingLevel.GetValue();
     switch(value) {
         case 0:
-            return "Off";
+            return "关闭";
         case 1:
-            return "Low";
+            return "低";
         case 2:
-            return "Medium";
+            return "中";
         case 3:
-            return "High";
+            return "高";
         case 4:
-            return "HighTop";
+            return "极高";
     }
-    return "Off";
+    return "关闭";
 }
 void GraphicsTweaks::UI::SettingsView::set_foveationLevelValueMenu(StringW value) {
-    if(value == "Off") {
+    if(value == "关闭") {
         getGraphicsTweaksConfig().MenuFoveatedRenderingLevel.SetValue(0, instantlySave);
-    } else if(value == "Low") {
+    } else if(value == "低") {
         getGraphicsTweaksConfig().MenuFoveatedRenderingLevel.SetValue(1, instantlySave);
-    } else if(value == "Medium") {
+    } else if(value == "中") {
         getGraphicsTweaksConfig().MenuFoveatedRenderingLevel.SetValue(2, instantlySave);
-    } else if(value == "High") {
+    } else if(value == "高") {
         getGraphicsTweaksConfig().MenuFoveatedRenderingLevel.SetValue(3, instantlySave);
-    } else if(value == "HighTop") {
+    } else if(value == "极高") {
         getGraphicsTweaksConfig().MenuFoveatedRenderingLevel.SetValue(4, instantlySave);
     }
     GraphicsTweaks::VRRenderingParamsSetup::Reload();
@@ -178,28 +178,28 @@ StringW GraphicsTweaks::UI::SettingsView::get_foveationLevelValueGame() {
     auto value = getGraphicsTweaksConfig().InGameFoveatedRenderingLevel.GetValue();
     switch(value) {
         case 0:
-            return "Off";
+            return "关闭";
         case 1:
-            return "Low";
+            return "低";
         case 2:
-            return "Medium";
+            return "中";
         case 3:
-            return "High";
+            return "高";
         case 4:
-            return "HighTop";
+            return "极高";
     }
-    return "Off";
+    return "关闭";
 }
 void GraphicsTweaks::UI::SettingsView::set_foveationLevelValueGame(StringW value) {
-    if(value == "Off") {
+    if(value == "关闭") {
         getGraphicsTweaksConfig().InGameFoveatedRenderingLevel.SetValue(0, instantlySave);
-    } else if(value == "Low") {
+    } else if(value == "低") {
         getGraphicsTweaksConfig().InGameFoveatedRenderingLevel.SetValue(1, instantlySave);
-    } else if(value == "Medium") {
+    } else if(value == "中") {
         getGraphicsTweaksConfig().InGameFoveatedRenderingLevel.SetValue(2, instantlySave);
-    } else if(value == "High") {
+    } else if(value == "高") {
         getGraphicsTweaksConfig().InGameFoveatedRenderingLevel.SetValue(3, instantlySave);
-    } else if(value == "HighTop") {
+    } else if(value == "极高") {
         getGraphicsTweaksConfig().InGameFoveatedRenderingLevel.SetValue(4, instantlySave);
     }
     GraphicsTweaks::VRRenderingParamsSetup::Reload();
@@ -208,26 +208,26 @@ void GraphicsTweaks::UI::SettingsView::set_foveationLevelValueGame(StringW value
 // mirrorValue
 StringW GraphicsTweaks::UI::SettingsView::get_mirrorValue() {
     if (getGraphicsTweaksConfig().Mirror.GetValue() == 0) {
-        return "Off";
+        return "关闭";
     } else if (getGraphicsTweaksConfig().Mirror.GetValue() == 1) {
-        return "Low";
+        return "低";
     } else if (getGraphicsTweaksConfig().Mirror.GetValue() == 2) {
-        return "Medium";
+        return "中";
     } else if (getGraphicsTweaksConfig().Mirror.GetValue() == 3) {
-        return "High";
+        return "高";
     }
-    return "Off";
+    return "关闭";
 }
 void GraphicsTweaks::UI::SettingsView::set_mirrorValue(StringW value) {
     auto numberValue = 0;
     
-    if (value == "Off") {
+    if (value == "关闭") {
         numberValue = 0;
-    } else if (value == "Low") {
+    } else if (value == "低") {
         numberValue = 1;
-    } else if (value == "Medium") {
+    } else if (value == "中") {
         numberValue = 2;
-    } else if (value == "High") {
+    } else if (value == "高") {
         numberValue = 3;
     }
     getGraphicsTweaksConfig().Mirror.SetValue(numberValue, false);
@@ -239,7 +239,7 @@ void GraphicsTweaks::UI::SettingsView::set_mirrorValue(StringW value) {
 // antiAliasingValue
 StringW GraphicsTweaks::UI::SettingsView::get_antiAliasingValue() {
     if (getGraphicsTweaksConfig().AntiAliasing.GetValue() == 0) {
-        return "Off";
+        return "关闭";
     } else if (getGraphicsTweaksConfig().AntiAliasing.GetValue() == 1) {
         return "2x";
     } else if (getGraphicsTweaksConfig().AntiAliasing.GetValue() == 2) {
@@ -247,11 +247,11 @@ StringW GraphicsTweaks::UI::SettingsView::get_antiAliasingValue() {
     } else if (getGraphicsTweaksConfig().AntiAliasing.GetValue() == 4) {
         return "8x";
     }
-    return "Off";
+    return "关闭";
 }
 void GraphicsTweaks::UI::SettingsView::set_antiAliasingValue(StringW value) {
     int intValue = 0;
-    if(value == "Off") {
+    if(value == "关闭") {
         intValue = 0;
     } else if(value == "2x") {
         intValue = 1;
@@ -266,19 +266,19 @@ void GraphicsTweaks::UI::SettingsView::set_antiAliasingValue(StringW value) {
 // bloomQualityValue
 StringW GraphicsTweaks::UI::SettingsView::get_bloomQualityValue() {
     if (getGraphicsTweaksConfig().Bloom.GetValue() == false) {
-        return "Off";
+        return "关闭";
     } else if (getGraphicsTweaksConfig().BloomQuality.GetValue() == 1) {
-        return "On";
+        return "开启";
     } else if (getGraphicsTweaksConfig().BloomQuality.GetValue() >= 2) {
-        return "On";
+        return "开启";
     }
-    return "Off";
+    return "关闭";
 }
 void GraphicsTweaks::UI::SettingsView::set_bloomQualityValue(StringW value) {
-    if(value == "Off") {
+    if(value == "关闭") {
         getGraphicsTweaksConfig().Bloom.SetValue(false, instantlySave);
         getGraphicsTweaksConfig().BloomQuality.SetValue(0, instantlySave);
-    } else if(value == "On") {
+    } else if(value == "开启") {
         getGraphicsTweaksConfig().Bloom.SetValue(true, instantlySave);
         getGraphicsTweaksConfig().BloomQuality.SetValue(1, instantlySave);
     }
@@ -295,20 +295,20 @@ void GraphicsTweaks::UI::SettingsView::set_bloomQualityValue(StringW value) {
 // smokeQualityValue
 StringW GraphicsTweaks::UI::SettingsView::get_smokeQualityValue() {
     if (getGraphicsTweaksConfig().SmokeQuality.GetValue() == 0) {
-        return "Off";
+        return "关闭";
     } else if (getGraphicsTweaksConfig().SmokeQuality.GetValue() == 1) {
-        return "Low";
+        return "低";
     } else if (getGraphicsTweaksConfig().SmokeQuality.GetValue() == 2) {
-        return "High";
+        return "高";
     }
-    return "Off";
+    return "关闭";
 }
 void GraphicsTweaks::UI::SettingsView::set_smokeQualityValue(StringW value) {
-    if(value == "Off") {
+    if(value == "关闭") {
         getGraphicsTweaksConfig().SmokeQuality.SetValue(0, instantlySave);
-    } else if(value == "Low") {
+    } else if(value == "低") {
         getGraphicsTweaksConfig().SmokeQuality.SetValue(1, instantlySave);
-    } else if(value == "High") {
+    } else if(value == "高") {
         getGraphicsTweaksConfig().SmokeQuality.SetValue(2, instantlySave);
     }
 
@@ -324,20 +324,20 @@ void GraphicsTweaks::UI::SettingsView::set_smokeQualityValue(StringW value) {
 // wallQualityValue
 StringW GraphicsTweaks::UI::SettingsView::get_wallQualityValue() {
     if (getGraphicsTweaksConfig().WallQuality.GetValue() == 0) {
-        return "Transparent";
+        return "透明";
     } else if (getGraphicsTweaksConfig().WallQuality.GetValue() == 1) {
-        return "Textured";
+        return "纹理";
     } else if (getGraphicsTweaksConfig().WallQuality.GetValue() == 2) {
-        return "Distorted";
+        return "扭曲";
     }
-    return "Transparent";
+    return "透明";
 }
 void GraphicsTweaks::UI::SettingsView::set_wallQualityValue(StringW value) {
-    if(value == "Transparent") {
+    if(value == "透明") {
         getGraphicsTweaksConfig().WallQuality.SetValue(0, instantlySave);
-    } else if(value == "Textured") {
+    } else if(value == "纹理") {
         getGraphicsTweaksConfig().WallQuality.SetValue(1, instantlySave);
-    } else if(value == "Distorted") {
+    } else if(value == "扭曲") {
         getGraphicsTweaksConfig().WallQuality.SetValue(2, instantlySave);
     }
 
@@ -373,7 +373,7 @@ StringW GraphicsTweaks::UI::SettingsView::get_targetFPSValueMenu() {
     if (index >= 0) {
         return this->systemDisplayFrequenciesAvailableLabels->get_Item(index);
     } else {
-        return "Unkown";
+        return "未知";
     }
 }
 void GraphicsTweaks::UI::SettingsView::set_targetFPSValueMenu(StringW value) {
@@ -396,7 +396,7 @@ StringW GraphicsTweaks::UI::SettingsView::get_targetFPSValueGame() {
     if (index >= 0) {
         return this->systemDisplayFrequenciesAvailableLabels->get_Item(index);
     } else {
-        return "Unkown";
+        return "未知";
     }
 }
 void GraphicsTweaks::UI::SettingsView::set_targetFPSValueGame(StringW value) {
@@ -452,20 +452,20 @@ void GraphicsTweaks::UI::SettingsView::set_burnMarksValue(bool value) {
 
 StringW GraphicsTweaks::UI::SettingsView::get_gpuPerfLevelValue() {
     if (getGraphicsTweaksConfig().GpuPerfLevel.GetValue() == 0) {
-        return "PowerSavings";
+        return "省电";
     } else if (getGraphicsTweaksConfig().GpuPerfLevel.GetValue() == 1) {
-        return "SutainedLow";
+        return "持续低";
     } else if (getGraphicsTweaksConfig().GpuPerfLevel.GetValue() == 2) {
-        return "SustainedHigh";
+        return "持续高";
     }
-    return "SustainedHigh";
+    return "持续高";
 }
 void GraphicsTweaks::UI::SettingsView::set_gpuPerfLevelValue(StringW value) {
-    if(value == "PowerSavings") {
+    if(value == "省电") {
         getGraphicsTweaksConfig().GpuPerfLevel.SetValue(0, instantlySave);
-    } else if(value == "SutainedLow") {
+    } else if(value == "持续低") {
         getGraphicsTweaksConfig().GpuPerfLevel.SetValue(1, instantlySave);
-    } else if(value == "SustainedHigh") {
+    } else if(value == "持续高") {
         getGraphicsTweaksConfig().GpuPerfLevel.SetValue(2, instantlySave);
     }
     GraphicsTweaks::VRRenderingParamsSetup::Reload();
@@ -474,20 +474,20 @@ void GraphicsTweaks::UI::SettingsView::set_gpuPerfLevelValue(StringW value) {
 // cpuPerfLevelValue
 StringW GraphicsTweaks::UI::SettingsView::get_cpuPerfLevelValue() {
     if (getGraphicsTweaksConfig().CpuPerfLevel.GetValue() == 0) {
-        return "PowerSavings";
+        return "省电";
     } else if (getGraphicsTweaksConfig().CpuPerfLevel.GetValue() == 1) {
-        return "SutainedLow";
+        return "持续低";
     } else if (getGraphicsTweaksConfig().CpuPerfLevel.GetValue() == 2) {
-        return "SustainedHigh";
+        return "持续高";
     }
-    return "SustainedHigh";
+    return "持续高";
 }
 void GraphicsTweaks::UI::SettingsView::set_cpuPerfLevelValue(StringW value) {
-    if(value == "PowerSavings") {
+    if(value == "省电") {
         getGraphicsTweaksConfig().CpuPerfLevel.SetValue(0, instantlySave);
-    } else if(value == "SutainedLow") {
+    } else if(value == "持续低") {
         getGraphicsTweaksConfig().CpuPerfLevel.SetValue(1, instantlySave);
-    } else if(value == "SustainedHigh") {
+    } else if(value == "持续高") {
         getGraphicsTweaksConfig().CpuPerfLevel.SetValue(2, instantlySave);
     }
     GraphicsTweaks::VRRenderingParamsSetup::Reload();
@@ -529,46 +529,46 @@ StringW GraphicsTweaks::UI::SettingsView::get_colorSpaceValue() {
     auto value = getGraphicsTweaksConfig().ColorSpace.GetValue();
     switch(value) {
         case 0:
-            return "Unknown";
+            return "未知";
         case 1:
-            return "Unmanaged";
+            return "非托管";
         case 2:
-            return "Rec_2020";
+            return "Rec.2020";
         case 3:
-            return "Rec_709";
+            return "Rec.709";
         case 4:
-            return "Rift_CV1";
+            return "Rift CV1";
         case 5:
-            return "Rift_S";
+            return "Rift S";
         case 6:
             return "Quest";
         case 7:
             return "P3";
         case 8:
-            return "Adobe_RGB";
+            return "Adobe RGB";
     }
-    return "Unknown";
+    return "未知";
 }
 
 void GraphicsTweaks::UI::SettingsView::set_colorSpaceValue(StringW value) {
     int intValue = 0;
-    if(value == "Unknown") {
+    if(value == "未知") {
         intValue = 0;
-    } else if(value == "Unmanaged") {
+    } else if(value == "非托管") {
         intValue = 1;
-    } else if(value == "Rec_2020") {
+    } else if(value == "Rec.2020") {
         intValue = 2;
-    } else if(value == "Rec_709") {
+    } else if(value == "Rec.709") {
         intValue = 3;
-    } else if(value == "Rift_CV1") {
+    } else if(value == "Rift CV1") {
         intValue = 4;
-    } else if(value == "Rift_S") {
+    } else if(value == "Rift S") {
         intValue = 5;
     } else if(value == "Quest") {
         intValue = 6;
     } else if(value == "P3") {
         intValue = 7;
-    } else if(value == "Adobe_RGB") {
+    } else if(value == "Adobe RGB") {
         intValue = 8;
     }
     

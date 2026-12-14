@@ -1,4 +1,4 @@
-    #pragma once
+﻿    #pragma once
 
 #include "bsml/shared/macros.hpp"
 #include "bsml/shared/BSML.hpp"
@@ -44,14 +44,14 @@ DECLARE_CLASS_CODEGEN(GraphicsTweaks::UI, SettingsView, HMUI::ViewController) {
     DECLARE_INSTANCE_FIELD(UnityW<BSML::ToggleSetting>, gameShockwavesElement);
 
     // Field values
-    BSML_OPTIONS_LIST_OBJECT(foveationLevelOptions, "Off", "Low", "Medium", "High", "HighTop");
-    BSML_OPTIONS_LIST_OBJECT(perfLevelOptions, "PowerSavings", "SutainedLow", "SustainedHigh");
-    BSML_OPTIONS_LIST_OBJECT(mirrorOptions, "Off", "Low", "Medium", "High");
-    BSML_OPTIONS_LIST_OBJECT(antiAliasingOptions, "Off", "2x", "4x");
-    BSML_OPTIONS_LIST_OBJECT(bloomQualityOptions, "Off", "On");
-    BSML_OPTIONS_LIST_OBJECT(smokeQualityOptions, "Off", "Low", "High");
-    BSML_OPTIONS_LIST_OBJECT(booleanOptions, "Off", "On");
-    BSML_OPTIONS_LIST_OBJECT(colorSpaceOptions, "Unknown", "Unmanaged", "Rec_2020", "Rec_709", "Rift_CV1", "Rift_S", "Quest", "P3", "Adobe_RGB" );
+    BSML_OPTIONS_LIST_OBJECT(foveationLevelOptions, "关闭", "低", "中", "高", "极高");
+    BSML_OPTIONS_LIST_OBJECT(perfLevelOptions, "省电", "持续低", "持续高");
+    BSML_OPTIONS_LIST_OBJECT(mirrorOptions, "关闭", "低", "中", "高");
+    BSML_OPTIONS_LIST_OBJECT(antiAliasingOptions, "关闭", "2x", "4x");
+    BSML_OPTIONS_LIST_OBJECT(bloomQualityOptions, "关闭", "开启");
+    BSML_OPTIONS_LIST_OBJECT(smokeQualityOptions, "关闭", "低", "高");
+    BSML_OPTIONS_LIST_OBJECT(booleanOptions, "关闭", "开启");
+    BSML_OPTIONS_LIST_OBJECT(colorSpaceOptions, "未知", "非托管", "Rec.2020", "Rec.709", "Rift CV1", "Rift S", "Quest", "P3", "Adobe RGB" );
 
     // Fields
     DECLARE_BSML_PROPERTY(StringW, mirrorValue);

@@ -4,10 +4,10 @@
   "sharedDir": "shared",
   "dependenciesDir": "extern",
   "info": {
-    "name": "GraphicsTweaks",
+    "name": "画质调整",
     "id": "graphicstweaks",
-    "version": "0.1.0",
-    "url": "https://github.com/FrozenAlex/GraphicsTweaks",
+    "version": "0.1.13-zh",
+    "url": "https://github.com/super-lsp/GraphicsTweaks_CN",
     "additionalData": {
       "overrideSoName": "libgraphicstweaks.so",
       "cmake": true

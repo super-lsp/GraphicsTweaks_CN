@@ -1,4 +1,4 @@
-#include "UI/GraphicsTweaksFlowCoordinator.hpp"
+﻿#include "UI/GraphicsTweaksFlowCoordinator.hpp"
 
 #include "bsml/shared/Helpers/creation.hpp"
 #include "bsml/shared/Helpers/getters.hpp"
@@ -27,7 +27,7 @@ void GraphicsTweaks::UI::GraphicsTweaksFlowCoordinator::Awake() {
 void GraphicsTweaks::UI::GraphicsTweaksFlowCoordinator::DidActivate(bool firstActivation, bool addedToHeirarchy, bool screenSystemEnabling) {
     if (!firstActivation) return;
 
-    SetTitle("Graphics Tweaks", HMUI::ViewController::AnimationType::In);
+    SetTitle("画质调整", HMUI::ViewController::AnimationType::In);
     this->____showBackButton = true;
     ProvideInitialViewControllers(settingsView, presetsView,  advancedSettingsView, nullptr, nullptr);
 }
